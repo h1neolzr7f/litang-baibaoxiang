@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 import pytest
-from tkinter import TclError
+
+TclError = pytest.importorskip("tkinter").TclError
+pytest.importorskip("customtkinter")
 
 from app.gui import fit_dialog_geometry, fit_window_geometry
-
-pytest.importorskip("customtkinter")
 
 
 def test_fit_window_geometry_stays_on_screen() -> None:

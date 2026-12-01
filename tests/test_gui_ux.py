@@ -4,9 +4,11 @@ from __future__ import annotations
 
 from pathlib import Path
 from types import SimpleNamespace
-from tkinter import TclError
 
 import pytest
+
+TclError = pytest.importorskip("tkinter").TclError
+pytest.importorskip("customtkinter")
 
 from app.collect import QueueItem
 from app.gui import (
